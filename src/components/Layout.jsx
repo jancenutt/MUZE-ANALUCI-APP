@@ -7,6 +7,7 @@ import { DATA_RATES_NOTICE, LEGAL_DOCS } from "@/lib/legalDocs";
 import PlayerBar from "@/components/player/PlayerBar";
 import NowPlaying from "@/components/player/NowPlaying";
 import PaywallModal from "@/components/paywall/PaywallModal";
+import InstallPrompt from "@/components/InstallPrompt";
 import { PlayerProvider, usePlayer } from "@/lib/player";
 
 function RouteSpinner() {
@@ -77,6 +78,7 @@ function LayoutInner() {
         </footer>
       </div>
       <PlayerBar />
+      <InstallPrompt />
       <NowPlaying />
       <BottomTabs />
       <PaywallModal />

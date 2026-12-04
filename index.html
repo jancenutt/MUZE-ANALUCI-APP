@@ -14,6 +14,11 @@
     <meta name="theme-color" content="#05070d" />
     <link rel="icon" type="image/svg+xml" href="/logo-coin.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="https://pub-6e59983935cf4f11b25dd91baef8a586.r2.dev/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ANA.LUCI" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="icon" type="image/png" sizes="192x192" href="https://pub-6e59983935cf4f11b25dd91baef8a586.r2.dev/icons/icon-192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="https://pub-6e59983935cf4f11b25dd91baef8a586.r2.dev/icons/icon-512.png" />
     <meta property="og:type" content="website" />
@@ -117,5 +122,12 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(() => {});
+        });
+      }
+    </script>
   </body>
 </html>

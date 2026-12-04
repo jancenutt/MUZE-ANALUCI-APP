@@ -15,9 +15,9 @@ const TYPE_LABELS = {
 // actually exist, so it grows by itself as films, artwork and books are added.
 export default function StatsStrip() {
   const [stats, setStats] = useState([
-    { label: "Releases", value: "0" },
-    { label: "Tracks", value: "0" },
-    { label: "Aliases", value: "0" },
+    { label: "Releases", value: "39" },
+    { label: "Tracks", value: "293" },
+    { label: "Aliases", value: "6" },
     { label: "Span", value: "2020 →" },
   ]);
   const [types, setTypes] = useState([]);

@@ -92,6 +92,11 @@ export default function Links() {
           name: ARTIST.name,
           alternateName: ARTIST.alternateName,
           url: "https://jancenutt.com",
+          image: [
+            "https://pub-b1247f26a7004adab1e6cfaa5769fd1c.r2.dev/photos/1x1/jance-nutt-portrait-1x1.jpg",
+            "https://pub-b1247f26a7004adab1e6cfaa5769fd1c.r2.dev/photos/4x3/jance-nutt-portrait-4x3.jpg",
+            "https://pub-b1247f26a7004adab1e6cfaa5769fd1c.r2.dev/photos/16x9/jance-nutt-portrait-16x9.jpg",
+          ],
           sameAs: SAME_AS,
         },
       ],

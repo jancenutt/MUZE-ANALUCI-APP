@@ -7,7 +7,7 @@ export const ARTIST = {
   sameAs: [
     "https://jancenutt.com",
     "https://soundcloud.com/jancenutt",
-    "https://www.youtube.com/jancenutt",
+    "https://www.youtube.com/@jancenutt",
     "https://x.com/jancenutt",
     "https://www.instagram.com/analuci.app/",
     "https://www.instagram.com/fknjancee/",
@@ -43,7 +43,7 @@ export const LINKS = [
   },
   { label: "Instagram", value: "instagram.com/analuci.app", url: "https://www.instagram.com/analuci.app/" },
   { label: "X", value: "x.com/jancenutt", url: "https://x.com/jancenutt" },
-  { label: "YouTube", value: "youtube.com/jancenutt", url: "https://www.youtube.com/jancenutt" },
+  { label: "YouTube", value: "youtube.com/@jancenutt", url: "https://www.youtube.com/@jancenutt" },
   { label: "TikTok", value: "tiktok.com/@.jancenutt", url: "https://www.tiktok.com/@.jancenutt" },
   { label: "Facebook", value: "Ana.Luci on Facebook", url: "https://www.facebook.com/profile.php?id=61588059278192" },
 ];

@@ -8,7 +8,7 @@ const DESCRIPTION =
 const SAME_AS = [
   "https://jancenutt.com",
   "https://soundcloud.com/jancenutt",
-  "https://www.youtube.com/jancenutt",
+  "https://www.youtube.com/@jancenutt",
   "https://x.com/jancenutt",
   "https://www.instagram.com/analuci.app/",
   "https://www.instagram.com/fknjancee/",
@@ -33,7 +33,7 @@ const GROUPS = [
         url: "https://music.apple.com/us/playlist/jn-muzik-clik-inc/pl.u-6mo41G4i87kpM4e",
       },
       { label: "SoundCloud", note: "soundcloud.com/jancenutt", url: "https://soundcloud.com/jancenutt" },
-      { label: "YouTube", note: "youtube.com/jancenutt", url: "https://www.youtube.com/jancenutt" },
+      { label: "YouTube", note: "youtube.com/@jancenutt", url: "https://www.youtube.com/@jancenutt" },
     ],
   },
   {

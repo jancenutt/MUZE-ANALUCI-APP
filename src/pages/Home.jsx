@@ -1,10 +1,13 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Archive, MessageSquare, Play } from "lucide-react";
 import Hero from "@/components/home/Hero";
 import StatsStrip from "@/components/home/StatsStrip";
 import WhatsNew from "@/components/home/WhatsNew";
 import FeaturedGrid from "@/components/home/FeaturedGrid";
+import SongList from "@/components/archive/SongList";
 import MicroLabel from "@/components/MicroLabel";
+import { fetchTracks } from "@/lib/catalog";
 import { usePageMeta } from "@/lib/seo";
 
 const HOW_IT_WORKS = [
@@ -33,6 +36,59 @@ const HOW_IT_WORKS = [
     cta: "Open the archive",
   },
 ];
+
+// The archive leads the front page: the full track list, shuffled fresh on
+// every visit, wired to the same player as the archive's song view.
+function shuffleTracks(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function ArchiveSongsFirst() {
+  const [songs, setSongs] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const load = () => {
+    setLoading(true);
+    return fetchTracks()
+      .then((items) => setSongs(shuffleTracks(items)))
+      .catch(() => setSongs([]))
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    let alive = true;
+    fetchTracks()
+      .then((items) => alive && setSongs(shuffleTracks(items)))
+      .catch(() => alive && setSongs([]))
+      .finally(() => alive && setLoading(false));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  return (
+    <section className="border-b border-amber/10">
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+        <MicroLabel>The archive — shuffled</MicroLabel>
+        <h1 className="mt-3 font-display text-3xl font-light tracking-[0.08em] text-foreground sm:text-5xl">
+          Every song, first
+        </h1>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-foreground/60">
+          The full archive track list, shuffled fresh on every visit. Press play on
+          anything — full songs, no account needed.
+        </p>
+        <div className="mt-8">
+          <SongList songs={songs} loading={loading} onUpdated={load} />
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function HowItWorks() {
   return (
@@ -77,6 +133,7 @@ export default function Home() {
 
   return (
     <>
+      <ArchiveSongsFirst />
       <Hero />
       <HowItWorks />
       <StatsStrip />

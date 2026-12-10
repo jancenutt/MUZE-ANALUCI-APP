@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import useEntitlement from "@/hooks/useEntitlement";
+import { recordTrackPlay } from "@/lib/playTracking";
 
 const PlayerContext = createContext(null);
 const PREVIEW_SECONDS = 30;
@@ -103,6 +104,7 @@ export function PlayerProvider({ children }) {
         if (ticketRef.current !== ticket) return;
         audio.src = url;
         await audio.play();
+        recordTrackPlay(track);
       } catch (err) {
         if (ticketRef.current === ticket) {
           setPlaying(false);

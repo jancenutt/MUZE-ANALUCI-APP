@@ -50,7 +50,7 @@ export const MEMBERSHIPS = [
       "Everything Enthusiast gets, plus a Request Full Library button while payments are active.",
     plans: [
       { key: "archive_monthly", price: "49.99", unit: "month", label: "Monthly" },
-      { key: "archive_yearly", price: "500", unit: "year", label: "Yearly", save: "Save $99.88" },
+      { key: "archive_yearly", price: "499.99", unit: "year", label: "Yearly", save: "Save $99.89" },
     ],
     features: [
       "Everything in Enthusiast",

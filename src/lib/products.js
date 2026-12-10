@@ -50,7 +50,7 @@ export const DEFAULT_PRODUCTS = [
     name: "JN Muzik Clik Club Member — Yearly",
     blurb:
       "A year of everything Enthusiast gets, plus Request Full Library by email while payments stay active.",
-    price: "500",
+    price: "499.99",
     interval: "YEAR",
     sort: 5,
     active: true,

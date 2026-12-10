@@ -135,7 +135,7 @@ Deno.serve(async (req: Request) => {
       },
       archive_yearly: {
         name: "ANA.LUCI JN Muzik Clik Club Member — Yearly",
-        price: "500",
+        price: "499.99",
         currency: "USD",
         maxQuantity: 1,
         subscriptionInfo: {

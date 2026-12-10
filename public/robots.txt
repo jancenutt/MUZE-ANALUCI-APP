@@ -3,3 +3,5 @@ Allow: /
 Disallow: /login
 
 Sitemap: https://analuci.app/sitemap.xml
+
+# Redeploy 2026-12-09: free open archive live. Subscription version stays on Base44 until the transfer on the first.
